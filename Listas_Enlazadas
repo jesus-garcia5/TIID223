@@ -1,0 +1,108 @@
+# Clase que representa la estructura de un nodo
+class Nodo:
+    def __init__(self, numero):
+        # Valor que tendrá el nodo
+        self.numero = numero
+
+        # Apunta a nuestro siguiente nodo
+        self.siguiente = None
+
+
+# Clase que va a administrar todos los nodos
+class ListasEnlazadas:
+    def __init__(self):
+        self.cabeza = None
+
+    # Insertar nodo al inicio
+    def Insertar_Nodo_Al_Inicio(self, numero):
+        nuevo_nodo = Nodo(numero)
+
+        if self.cabeza is None:
+            self.cabeza = nuevo_nodo
+            return
+
+        nuevo_nodo.siguiente = self.cabeza
+        self.cabeza = nuevo_nodo
+
+    # Insertar nodo al final
+    def Insertar_Nodo_al_Final(self, numero):
+        nuevo_nodo = Nodo(numero)
+
+        if self.cabeza is None:
+            self.cabeza = nuevo_nodo
+            return
+
+        actual = self.cabeza
+
+        while actual.siguiente:
+            actual = actual.siguiente
+
+        actual.siguiente = nuevo_nodo
+
+    # Eliminar nodo al inicio
+    def Eliminar_Nodo_Al_Inicio(self):
+
+        if self.cabeza is None:
+            print("La lista está vacía")
+            return
+
+        self.cabeza = self.cabeza.siguiente
+
+    # Eliminar nodo al final
+    def Eliminar_Nodo_al_Final(self):
+
+        if self.cabeza is None:
+            print("La lista está vacía")
+            return
+
+        # Si solamente existe un nodo
+        if self.cabeza.siguiente is None:
+            self.cabeza = None
+            return
+
+        actual = self.cabeza
+
+        # Recorrer hasta el penúltimo nodo
+        while actual.siguiente.siguiente:
+            actual = actual.siguiente
+
+        # Eliminar la referencia al último nodo
+        actual.siguiente = None
+
+    # Imprimir lista enlazada
+    def Imprimir_ListaEnlazada(self):
+        actual = self.cabeza
+
+        while actual:
+            print(actual.numero, "->", end=" ")
+            actual = actual.siguiente
+
+        print("None")
+
+
+# Crear nuestra lista
+Mi_lista = ListasEnlazadas()
+
+# Insertar nodos al inicio
+Mi_lista.Insertar_Nodo_Al_Inicio(5)
+Mi_lista.Insertar_Nodo_Al_Inicio(4)
+Mi_lista.Insertar_Nodo_Al_Inicio(3)
+
+# Insertar nodos al final
+Mi_lista.Insertar_Nodo_al_Final(6)
+Mi_lista.Insertar_Nodo_al_Final(7)
+
+print("Lista original:")
+Mi_lista.Imprimir_ListaEnlazada()
+
+# Eliminar al inicio
+Mi_lista.Eliminar_Nodo_Al_Inicio()
+
+print("Después de eliminar al inicio:")
+Mi_lista.Imprimir_ListaEnlazada()
+
+# Eliminar al final
+Mi_lista.Eliminar_Nodo_al_Final()
+
+print("Después de eliminar al final:")
+Mi_lista.Imprimir_ListaEnlazada()
